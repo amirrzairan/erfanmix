@@ -1,0 +1,35 @@
+# وابستگی‌ها
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# پایگاه داده و فایل‌های موقت
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.sqlite
+*.log
+
+# متغیرهای محیطی
+.env
+.env.local
+
+# پشتیبان‌ها
+backups/
+
+# بسته‌های نصب
+dist/
+*.tar.gz
+!deploy/*.tar.gz
+
+# سیستم‌عامل و ویرایشگر
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# فایل‌های خام دانلودشده از گوگل درایو (دارایی‌های نهایی در public/ هستند)
+google_drive/
+
+# آپلودهای کاربر در محیط توسعه
+public/uploads/tmp-*

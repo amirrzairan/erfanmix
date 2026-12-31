@@ -1,0 +1,158 @@
+# راهنمای استقرار روی سرور — عرفان فیکس
+
+این سند استقرار کامل سامانه روی یک سرور **Ubuntu 22.04/24.04** (یا Debian 12) را گام‌به‌گام
+توضیح می‌دهد. هدف: اجرای پایدار روی دامنه با HTTPS.
+
+---
+
+## ۱) پیش‌نیازها
+
+- سرور با دسترسی `root` یا `sudo`
+- دامنه‌ای که رکورد A آن به IP سرور اشاره کند (مثلاً `erfanfix.ir`)
+- Node.js **20.6+** (اسکریپت نصب، نسخه‌ی 22 LTS را نصب می‌کند)
+
+## ۲) نصب سریع (اسکریپت آماده)
+
+فایل‌ها را در سرور قرار دهید (مثلاً `/opt/erfanfix`) و اجرا کنید:
+
+```bash
+sudo bash deploy/install.sh
+```
+
+اسکریپت این کارها را انجام می‌دهد:
+
+1. نصب Node.js 22 در صورت نبود
+2. ساخت کاربر سیستمی `erfanfix` (بدون شل)
+3. کپی پروژه به `/opt/erfanfix` (اگر از جای دیگری اجرا می‌شود)
+4. `npm install --omit=dev`
+5. ساخت `.env` از نمونه (اگر نبود) و ساخت پوشه‌ی `data`
+6. نصب یونیت systemd `erfanfix.service` و فعال‌سازی آن
+7. نصب Nginx و کپی `deploy/nginx.conf`
+
+پس از پایان:
+
+```bash
+systemctl status erfanfix
+curl -s localhost:3000/api/health
+```
+
+## ۳) تنظیم دستی (اگر اسکریپت را اجرا نمی‌کنید)
+
+```bash
+sudo apt update && sudo apt install -y nginx
+cd /opt/erfanfix
+cp .env.example .env
+nano .env                 # PORT, DB_FILE, IPPANEL_API_KEY, ...
+npm install --omit=dev
+npm start                 # تست اولیه
+```
+
+### سرویس systemd
+
+```ini
+# /etc/systemd/system/erfanfix.service
+[Unit]
+Description=ErfanFIX Manager
+After=network.target
+
+[Service]
+Type=simple
+User=erfanfix
+WorkingDirectory=/opt/erfanfix
+EnvironmentFile=/opt/erfanfix/.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now erfanfix
+sudo journalctl -u erfanfix -f
+```
+
+### Nginx (پروکسی معکوس)
+
+```bash
+sudo cp deploy/nginx.conf /etc/nginx/sites-available/erfanfix
+sudo ln -sf /etc/nginx/sites-available/erfanfix /etc/nginx/sites-enabled/erfanfix
+sudo rm -f /etc/nginx/sites-enabled/default
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+### HTTPS با Let's Encrypt
+
+```bash
+sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d erfanfix.ir -d www.erfanfix.ir
+```
+
+## ۴) تنظیمات پس از استقرار
+
+1. ورود با `admin/admin` و **تغییر فوری رمز** (پنل → کاربران)
+2. پنل → تنظیمات: نام مجموعه، تلفن، آدرس، اینستاگرام، نرخ مالیات، پیش‌شماره فاکتور
+3. پنل → پنل پیامک: وارد کردن کد پترن هر رویداد + تست `/credit`
+4. ساخت کاربران واقعی با نقش‌های مناسب و حذف/غیرفعال‌سازی کاربران نمونه
+5. در صورت نیاز: `npm run reset` برای پاک‌سازی داده‌های نمونه
+   (پیش از آن از `data/erfanfix.db` نسخه‌ی پشتیبان بگیرید)
+
+## ۵) پشتیبان‌گیری خودکار
+
+```bash
+sudo mkdir -p /var/backups/erfanfix
+sudo crontab -e
+```
+
+```cron
+# هر شب ساعت ۲ بامداد
+0 2 * * * cp /opt/erfanfix/data/erfanfix.db /var/backups/erfanfix/erfanfix-$(date +\%F).db
+# نگه‌داشتن ۱۴ نسخه‌ی آخر
+30 2 * * * ls -1t /var/backups/erfanfix/*.db | tail -n +15 | xargs -r rm --
+```
+
+بازیابی:
+
+```bash
+sudo systemctl stop erfanfix
+sudo cp /var/backups/erfanfix/erfanfix-2026-01-01.db /opt/erfanfix/data/erfanfix.db
+sudo chown erfanfix:erfanfix /opt/erfanfix/data/erfanfix.db
+sudo systemctl start erfanfix
+```
+
+## ۶) به‌روزرسانی نسخه
+
+```bash
+cd /opt/erfanfix
+sudo -u erfanfix git pull
+sudo -u erfanfix npm install --omit=dev
+sudo systemctl restart erfanfix
+```
+
+## ۷) رفع اشکال
+
+| نشانه | بررسی |
+|-------|--------|
+| صفحه‌ی سفید در پنل | کنسول مرورگر و `journalctl -u erfanfix -n 100` |
+| `EADDRINUSE` | پورت اشغال است: `ss -ltnp \| grep 3000` یا `PORT` را عوض کنید |
+| `502 Bad Gateway` در Nginx | سرویس Node بالا نیست: `systemctl status erfanfix` |
+| پیامک ارسال نمی‌شود | `.env` → `IPPANEL_API_KEY`، سپس کنسول آزمون `/credit` |
+| خطای دسترسی به دیتابیس | مالکیت پوشه: `chown -R erfanfix:erfanfix /opt/erfanfix/data` |
+| تاریخ‌ها درست نیست | ساعت سرور: `timedatectl set-timezone Asia/Tehran` |
+
+## ۸) چک‌لیست امنیتی
+
+- [ ] رمز همه‌ی کاربران پیش‌فرض تغییر کرده است
+- [ ] HTTPS فعال و ریدایرکت `http → https` برقرار است
+- [ ] فایل `.env` فقط برای کاربر سرویس قابل خواندن است (`chmod 600`)
+- [ ] پورت ۳۰۰۰ از بیرون قابل دسترسی نیست (فقط Nginx)
+- [ ] پشتیبان‌گیری خودکار فعال و یک‌بار بازیابی آزمایش شده است
+- [ ] `data/` و `backups/` در گیت نیستند
+
+---
+
+**ساخته‌شده توسط [ARST — امیررضا صالحی](https://amirrezasalehi.ir/)**
