@@ -55,6 +55,12 @@ else
   ok "کاربر $APP_USER از قبل وجود دارد"
 fi
 
+# ----------------------------------------------- ۲.۵) ابزارهای لازم
+if ! command -v rsync >/dev/null 2>&1; then
+  say "نصب rsync…"
+  apt-get install -y -qq rsync
+fi
+
 # ---------------------------------------------------------- ۳) کپی پروژه
 if [ "$SRC_DIR" != "$APP_DIR" ]; then
   say "کپی پروژه به $APP_DIR…"
@@ -127,16 +133,19 @@ else
 fi
 
 if [ -f "$APP_DIR/deploy/nginx.conf" ]; then
-  say "نصب تنظیمات Nginx…"
+  say "نصب تنظیمات Nginx (HTTP)…"
+  mkdir -p /var/www/html/.well-known/acme-challenge
   sed -e "s/server_name _;/server_name ${DOMAIN};/" \
       "$APP_DIR/deploy/nginx.conf" > "/etc/nginx/sites-available/${APP_NAME}"
   ln -sf "/etc/nginx/sites-available/${APP_NAME}" "/etc/nginx/sites-enabled/${APP_NAME}"
   rm -f /etc/nginx/sites-enabled/default
-  if nginx -t 2>/dev/null; then
+  if nginx -t 2>/tmp/erfanfix-nginx.err; then
     systemctl reload nginx
+    systemctl enable nginx >/dev/null 2>&1 || true
     ok "Nginx تنظیم و بازخوانی شد"
   else
-    warn "خطا در تنظیمات Nginx — 'nginx -t' را بررسی کنید"
+    warn "خطا در تنظیمات Nginx:"
+    cat /tmp/erfanfix-nginx.err
   fi
 fi
 
@@ -152,5 +161,10 @@ echo
 echo "  وضعیت سرویس   : systemctl status ${APP_NAME}"
 echo "  لاگ زنده       : journalctl -u ${APP_NAME} -f"
 echo "  تنظیمات محیطی  : nano ${APP_DIR}/.env"
-echo "  HTTPS          : certbot --nginx -d your-domain.ir"
+echo "  فایل‌های Nginx : /etc/nginx/sites-available/${APP_NAME}"
+if [ "$DOMAIN" = "_" ]; then
+  echo "  HTTPS          : sudo bash deploy/enable-https.sh <domain> <email>"
+else
+  echo "  HTTPS          : sudo bash deploy/enable-https.sh ${DOMAIN} admin@${DOMAIN}"
+fi
 echo "──────────────────────────────────────────────────────────────"

@@ -78,6 +78,16 @@ sudo journalctl -u erfanfix -f
 
 ### Nginx (پروکسی معکوس)
 
+سه فایل آماده در پوشه‌ی `deploy/` وجود دارد:
+
+| فایل | کاربرد |
+|------|--------|
+| `deploy/nginx.conf` | نسخه‌ی HTTP (پیش از نصب گواهی) — گزیپ، هدرهای امنیتی، کش دارایی‌ها، محدودسازی فرم عمومی، مسیر تأیید گواهی |
+| `deploy/nginx-ssl.conf` | نسخه‌ی کامل HTTPS + ریدایرکت ۸۰→۴۴۳ + HSTS (پس از نصب گواهی) |
+| `deploy/enable-https.sh` | صدور گواهی و فعال‌سازی خودکار HTTPS |
+
+نصب نسخه‌ی HTTP:
+
 ```bash
 sudo cp deploy/nginx.conf /etc/nginx/sites-available/erfanfix
 sudo ln -sf /etc/nginx/sites-available/erfanfix /etc/nginx/sites-enabled/erfanfix
@@ -85,12 +95,30 @@ sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-### HTTPS با Let's Encrypt
+### HTTPS با Let's Encrypt (خودکار)
 
 ```bash
-sudo apt install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d erfanfix.ir -d www.erfanfix.ir
+sudo bash deploy/enable-https.sh erfanfix.ir admin@erfanfix.ir
 ```
+
+اسکریپت این کارها را انجام می‌دهد: نصب `certbot`، صدور گواهی با **webroot** (بدون قطع سرویس)،
+ساخت `/etc/nginx/sites-available/erfanfix` از روی `nginx-ssl.conf` با دامنه‌ی شما،
+`nginx -t` + reload و فعال‌سازی تمدید خودکار.
+
+روش دستی معادل:
+
+```bash
+sudo apt install -y certbot
+sudo mkdir -p /var/www/html/.well-known/acme-challenge
+sudo certbot certonly --webroot -w /var/www/html -d erfanfix.ir -d www.erfanfix.ir
+sudo sed -i 's/your-domain.ir/erfanfix.ir/g' deploy/nginx-ssl.conf
+sudo cp deploy/nginx-ssl.conf /etc/nginx/sites-available/erfanfix
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+> **تست تنظیمات پیش از استقرار:** `npm run check` (بدون نیاز به سرور) سینتکس اسکریپت‌ها،
+> توازن آکولادها، پورت `upstream`، وجود گواهی/HSTS و مسیرهای کلیدی Nginx را بررسی می‌کند.
+> روی سرور همیشه `sudo nginx -t` را قبل از reload اجرا کنید.
 
 ## ۴) تنظیمات پس از استقرار
 
@@ -142,6 +170,9 @@ sudo systemctl restart erfanfix
 | `502 Bad Gateway` در Nginx | سرویس Node بالا نیست: `systemctl status erfanfix` |
 | پیامک ارسال نمی‌شود | `.env` → `IPPANEL_API_KEY`، سپس کنسول آزمون `/credit` |
 | خطای دسترسی به دیتابیس | مالکیت پوشه: `chown -R erfanfix:erfanfix /opt/erfanfix/data` |
+| `nginx -t` خطای `unknown directive "http2"` | نسخه‌ی Nginx قدیمی است؛ در `nginx-ssl.conf` از `listen 443 ssl http2;` استفاده کنید |
+| پنل بدون Nginx باز می‌شود ولی با دامنه نه | `systemctl status nginx` و `tail -f /var/log/nginx/erfanfix.error.log` |
+| فرم درخواست با خطای ۴۲۹ | محدودیت ضد اسپم فعال شده؛ `rate` را در `limit_req_zone` تنظیم کنید |
 | تاریخ‌ها درست نیست | ساعت سرور: `timedatectl set-timezone Asia/Tehran` |
 
 ## ۸) چک‌لیست امنیتی
@@ -150,6 +181,8 @@ sudo systemctl restart erfanfix
 - [ ] HTTPS فعال و ریدایرکت `http → https` برقرار است
 - [ ] فایل `.env` فقط برای کاربر سرویس قابل خواندن است (`chmod 600`)
 - [ ] پورت ۳۰۰۰ از بیرون قابل دسترسی نیست (فقط Nginx)
+- [ ] `sudo nginx -t` بدون خطا و هدرهای امنیتی (HSTS, X-Frame-Options) در پاسخ دامنه دیده می‌شود
+- [ ] `/robots.txt` مسیر `/admin.html` را بسته است
 - [ ] پشتیبان‌گیری خودکار فعال و یک‌بار بازیابی آزمایش شده است
 - [ ] `data/` و `backups/` در گیت نیستند
 
