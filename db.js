@@ -24,7 +24,17 @@ function createDriver(file) {
     raw.pragma('foreign_keys = ON');
     return { raw, name: 'better-sqlite3' };
   } catch (_) {
-    const { DatabaseSync } = require('node:sqlite');
+    let DatabaseSync;
+    try {
+      ({ DatabaseSync } = require('node:sqlite'));
+    } catch (err) {
+      throw new Error(
+        'هیچ درایور SQLite در دسترس نیست. یکی از این دو کار را انجام دهید:\n' +
+        '  ۱) Node.js نسخه ۲۲.۵ یا بالاتر نصب کنید (ماژول توکار node:sqlite)\n' +
+        '  ۲) یا better-sqlite3 را نصب کنید:  npm install better-sqlite3\n' +
+        'نسخه‌ی فعلی Node: ' + process.version
+      );
+    }
     const raw = new DatabaseSync(file);
     raw.exec('PRAGMA journal_mode = WAL');
     raw.exec('PRAGMA foreign_keys = ON');
@@ -510,6 +520,16 @@ function randomCode(prefix, len = 6) {
   return prefix ? prefix + '-' + out : out;
 }
 
+/** کد یکتای کوتاه (مشتری/کالا/پرونده/درخواست) — تصادفی و با بررسی تکراری‌نبودن */
+function uniqueCode(table, prefix, len = 6) {
+  for (let i = 0; i < 40; i += 1) {
+    const code = randomCode(prefix, len);
+    if (!db.get(`SELECT 1 AS x FROM ${table} WHERE code = ?`, [code])) return code;
+  }
+  // پشتیبان مطمئن در صورت برخورد پی‌درپی
+  return prefix + '-' + crypto.randomBytes(5).toString('hex').toUpperCase();
+}
+
 function nextDocNo(table, prefix) {
   const row = db.get(`SELECT no FROM ${table} ORDER BY id DESC LIMIT 1`);
   let seq = 1;
@@ -693,7 +713,7 @@ function saveCustomer(data) {
   const { lastInsertRowid } = db.run(
     `INSERT INTO customers (full_name, phone, phone2, national_id, address, note, code, created_at)
      VALUES (?,?,?,?,?,?,?,?)`,
-    values.concat(['C-' + String(Date.now()).slice(-6), nowISO()])
+    values.concat([uniqueCode('customers', 'C'), nowISO()])
   );
   return db.get('SELECT * FROM customers WHERE id = ?', [lastInsertRowid]);
 }
@@ -769,7 +789,7 @@ function savePart(data) {
     `INSERT INTO parts (code, name, group_name, unit, barcode, location, supplier_id,
       purchase_price, sale_price, min_stock, stock, created_at)
      VALUES (?,?,?,?,?,?,?,?,?,?,0,?)`,
-    ['P-' + String(Date.now()).slice(-6)].concat([data.name || ''], vals.slice(1), [nowISO()])
+    [uniqueCode('parts', 'P')].concat([data.name || ''], vals.slice(1), [nowISO()])
   );
   const opening = Number(data.stock) || 0;
   if (opening > 0) addStockMove(lastInsertRowid, 'opening', opening, { note: 'موجودی ابتدای دوره' });
@@ -873,7 +893,7 @@ function createRepair(data, user) {
   const customerId = Number(data.customer_id) ||
     (data.customer && data.customer.full_name ? saveCustomer(data.customer).id : null);
   if (!customerId) throw new Error('مشتری انتخاب نشده است');
-  const code = randomCode('TRK');
+  const code = uniqueCode('repairs', 'TRK');
   const received = data.received_at || todayISO();
   const { lastInsertRowid: id } = db.run(
     `INSERT INTO repairs (code, customer_id, device_type, brand, model, serial, accessories, problem, diagnosis,
@@ -1633,7 +1653,7 @@ function can(user, permission) {
  * ------------------------------------------------------------------ */
 
 function createRequest(data) {
-  const code = randomCode('REQ');
+  const code = uniqueCode('requests', 'REQ');
   const { lastInsertRowid: id } = db.run(
     `INSERT INTO requests (code, name, phone, device_type, problem, status, note, created_at)
      VALUES (?,?,?,?,?,'new',?,?)`,

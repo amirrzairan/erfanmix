@@ -36,15 +36,8 @@ jobs:
             echo "ok  $f"
           done
 
-      - name: ساخت پایگاه داده و بارگذاری داده‌های نمونه
-        run: |
-          export DB_FILE=data/ci-test.db
-          node -e "
-            const store = require('./db.js');
-            store.seedIfEmpty();
-            const tb = store.db;
-            console.log('tables:', store.db.all(\"SELECT name FROM sqlite_master WHERE type='table'\").length);
-          "
+      - name: آزمون پایگاه داده (seed، یکتایی کدها، تراز)
+        run: npm run test:db
 
       - name: آزمون سرویس‌دهی و API (اسموک تست)
         run: node scripts/smoke-test.js
