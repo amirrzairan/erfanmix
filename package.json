@@ -1,6 +1,6 @@
 {
   "name": "erfanfix",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "سامانه مدیریت جامع تعمیرگاه تخصصی عرفان فیکس — ErfanFIX Manager",
   "main": "server.js",

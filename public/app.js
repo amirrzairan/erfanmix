@@ -92,15 +92,35 @@
   async function api(path, options = {}) {
     const opts = Object.assign({}, options);
     opts.headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
-    if (App.state.token) opts.headers.Authorization = 'Bearer ' + App.state.token;
-    const res = await fetch(path, opts);
+    const hadToken = !!App.state.token;
+    if (hadToken) opts.headers.Authorization = 'Bearer ' + App.state.token;
+
+    let res;
+    try {
+      res = await fetch(path, opts);
+    } catch (e) {
+      // سرور خاموش است، اینترنت قطع است یا پیش‌نمایش قطع شده
+      const err = new Error('ارتباط با سرور برقرار نشد. اتصال سرور/اینترنت را بررسی کنید و دوباره تلاش کنید.');
+      err.network = true;
+      throw err;
+    }
+
     let data = {};
     try { data = await res.json(); } catch (e) { data = {}; }
+
     if (res.status === 401) {
-      logout(true);
-      throw new Error('نشست شما منقضی شده است؛ دوباره وارد شوید');
+      // اگر از قبل وارد شده بودیم ⇒ نشست منقضی شده؛ وگرنه ⇒ نام کاربری/رمز اشتباه
+      if (hadToken) {
+        logout(true);
+        throw new Error('نشست شما منقضی شده است؛ دوباره وارد شوید');
+      }
+      throw new Error(data.error || 'نام کاربری یا رمز عبور اشتباه است');
     }
-    if (!res.ok || data.ok === false) throw new Error(data.error || 'خطای سرور (' + res.status + ')');
+    if (!res.ok || data.ok === false) {
+      const err = new Error(data.error || 'خطای سرور (' + res.status + ')');
+      err.status = res.status;
+      throw err;
+    }
     return data;
   }
   const apiGet = (path) => api(path);
@@ -553,6 +573,12 @@
       showApp();
       refreshCounts();
     } catch (err) {
+      if (err && err.network) {
+        // اتصال قطع است: نشست را نگه می‌داریم تا با برگشت سرور دوباره تلاش شود
+        showLogin();
+        setServerStatus('err', 'اتصال به سرور برقرار نشد. سرور را بررسی کنید و دوباره تلاش کنید.');
+        return;
+      }
       App.state.token = null;
       try { localStorage.removeItem(TOKEN_KEY); } catch (e) { /* ignore */ }
       showLogin();
@@ -560,6 +586,33 @@
     }
   }
   App.boot = bootApp;
+
+  /* وضعیت اتصال روی صفحه‌ی ورود */
+  function setServerStatus(kind, message) {
+    const box = $('#serverStatus');
+    if (!box) return;
+    box.className = 'login-status ' + kind;
+    if (kind === 'ok') {
+      box.innerHTML = '<span class="dot"></span>' + esc(message || 'اتصال به سرور برقرار است');
+    } else {
+      box.innerHTML = '<span class="dot"></span>' + esc(message) +
+        ' <button type="button" class="btn btn-xs btn-outline" id="retryBoot">تلاش دوباره</button>';
+      const b = $('#retryBoot');
+      if (b) b.onclick = () => location.reload();
+    }
+  }
+  App.setServerStatus = setServerStatus;
+
+  async function pingServer() {
+    try {
+      const res = await fetch('/api/health', { cache: 'no-store' });
+      if (!res.ok) throw new Error('bad');
+      const data = await res.json();
+      setServerStatus('ok', 'اتصال به سرور برقرار است — ' + (data.jalali || ''));
+    } catch (e) {
+      setServerStatus('err', 'سرور در دسترس نیست. چند لحظه صبر کنید و صفحه را دوباره بارگذاری کنید.');
+    }
+  }
 
   async function refreshCounts() {
     try {
@@ -586,6 +639,7 @@
       bootApp();
     } else {
       showLogin();
+      pingServer();
     }
   });
 })();
