@@ -153,6 +153,7 @@ npm start
 | `npm test` | آزمون دودی API (نیازمند سرور در حال اجرا) |
 | `npm run package` | ساخت آرشیو استقرار بدون `node_modules` |
 | `npm run check` | بررسی سلامت فایل‌های استقرار (اسکریپت‌ها و تنظیمات Nginx) بدون نیاز به سرور |
+| `npm run cmd` | پنل تنظیمات خط فرمان (CMD) — روی سرور با `sudo` اجرا کنید |
 
 ---
 
@@ -224,14 +225,14 @@ erfanfix/
 │   ├── assets/            # CSS، لوگو، فونت وزیرمتن
 │   └── uploads/           # تصاویر نمونه‌کارها
 ├── scripts/               # reset-db، smoke-test، check-deploy، package
-├── deploy/                # install.sh، nginx.conf، nginx-ssl.conf، enable-https.sh، systemd
+├── deploy/                # install.sh، cmd.sh (پنل خط فرمان)، nginx.conf، nginx-ssl.conf، enable-https.sh، systemd
 └── data/                  # دیتابیس SQLite (خارج از گیت)
 ```
 
-**جدول‌های دیتابیس:** `users`, `settings`, `customers`, `suppliers`, `parts`, `part_movements`,
-`repairs`, `repair_timeline`, `repair_parts`, `invoices`, `invoice_items`, `payments`, `cheques`,
-`purchases`, `purchase_items`, `expenses`, `accounts`, `journal_entries`, `journal_lines`,
-`personnel`, `payslips`, `sms_patterns`, `sms_log`, `requests`.
+**جدول‌های دیتابیس (۲۴ جدول):** `users`, `sessions`, `settings`, `customers`, `suppliers`, `parts`,
+`stock_moves`, `repairs`, `repair_status_log`, `repair_parts`, `invoices`, `invoice_items`, `payments`,
+`purchases`, `purchase_items`, `accounts`, `entries`, `entry_lines`, `expenses`, `personnel`, `payslips`,
+`sms_patterns`, `sms_log`, `requests`.
 
 ---
 
@@ -357,16 +358,41 @@ npm run reset
 
 ## استقرار روی سرور
 
-راهنمای گام‌به‌گام (Ubuntu/Debian، systemd، Nginx، HTTPS) در فایل
-[`DEPLOY.md`](DEPLOY.md) آمده است. خلاصه:
+راهنمای گام‌به‌گام کامل (چه چیزی نصب می‌شود، چه تنظیماتی اعمال می‌شود، پشتیبان‌گیری،
+عیب‌یابی و چک‌لیست امنیتی) در فایل [`DEPLOY.md`](DEPLOY.md) آمده است.
+**سیستم‌عامل هدف: Ubuntu 26.04 LTS** (سازگار با 24.04/22.04 و Debian 12/13).
 
 ```bash
-# ۱) نصب کامل: Node، npm install، کاربر سرویس، systemd و Nginx (نسخه‌ی HTTP)
+# ۱) نصب کامل: Node 22، کاربر سرویس، systemd و Nginx (نسخه‌ی HTTP)
 sudo DOMAIN=erfanfix.ir bash deploy/install.sh
 
 # ۲) فعال‌سازی HTTPS: صدور گواهی + کانفیگ SSL + ریدایرکت + تمدید خودکار
 sudo bash deploy/enable-https.sh erfanfix.ir admin@erfanfix.ir
+
+# ۳) از این به بعد همه‌ی تنظیمات از پنل خط فرمان
+sudo bash deploy/cmd.sh
 ```
+
+### پنل خط فرمان (CMD)
+
+`sudo bash deploy/cmd.sh` یک منوی فارسی برای همه‌ی تنظیمات سرور است:
+
+| گزینه | کار |
+|-------|-----|
+| ۱ | وضعیت کامل (سرویس، API، دیتابیس، تراز، Nginx، SSL، پیامک، پشتیبان‌ها) |
+| ۳ | ویرایش `.env` (پورت، دیتابیس، نشست، پیامک) |
+| ۴ | پنل پیامک IPPanel + تست اتصال واقعی |
+| ۵ | تنظیمات مجموعه (نام، تلفن، آدرس، اینستاگرام، مالیات) |
+| ۶ | کاربران: افزودن، تغییر رمز، فعال/غیرفعال |
+| ۷ | دیتابیس: پشتیبان‌گیری امن، بازیابی، بازنشانی |
+| ۸ | Nginx: کانفیگ، تست، HTTPS، لاگ |
+| ۹ | سرویس: ری‌استارت، توقف، لاگ زنده |
+| ۱۰ | تغییر پورت + هم‌گام‌سازی Nginx |
+| ۱۱ | به‌روزرسانی نسخه از گیت |
+| ۱۲ | دیوار آتش UFW |
+| ۱۳ | اجرای آزمون‌ها |
+
+اجرای غیرتعاملی: `bash deploy/cmd.sh status` / `backup` / `login`
 
 فایل‌های Nginx همراه پروژه:
 
@@ -393,7 +419,13 @@ endpoint `/credit` را صدا بزنید؛ دلیل دقیق خطا در لاگ
 
 **بدون اینترنت کار می‌کند؟** بله؛ فونت و تصاویر به‌صورت محلی سرو می‌شوند.
 
-**رمز کاربر را چگونه عوض کنم؟** پنل → کاربران → ویرایش → رمز جدید.
+**رمز کاربر را چگونه عوض کنم؟** پنل → کاربران → ویرایش → رمز جدید، یا از خط فرمان:
+`sudo bash deploy/cmd.sh` → گزینه ۶.
+
+**روی Ubuntu 26.04 نصب می‌شود؟** بله؛ `deploy/install.sh` برای 22.04/24.04/**26.04** و
+Debian 12/13 نوشته شده و نسخه‌ی Nginx را برای تنظیم `http2` خودکار تشخیص می‌دهد.
+
+**همه‌ی تنظیمات را از ترمینال می‌شود تغییر داد؟** بله، `sudo bash deploy/cmd.sh` (پنل CMD).
 
 ---
 

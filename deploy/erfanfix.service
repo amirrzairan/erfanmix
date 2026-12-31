@@ -1,19 +1,44 @@
+# ==========================================================================
+#  عرفان فیکس — یونیت systemd
+#
+#  نصب:
+#      sudo cp deploy/erfanfix.service /etc/systemd/system/erfanfix.service
+#      sudo systemctl daemon-reload
+#      sudo systemctl enable --now erfanfix
+#
+#  مدیریت:
+#      systemctl status erfanfix        وضعیت
+#      systemctl restart erfanfix       ری‌استارت (پس از تغییر .env)
+#      journalctl -u erfanfix -f        لاگ زنده
+#
+#  نکته: مسیرها با نصب پیش‌فرض /opt/erfanfix هم‌خوان است؛ اگر مسیر دیگری دارید،
+#        WorkingDirectory و EnvironmentFile را عوض کنید.
+# ==========================================================================
 [Unit]
 Description=ErfanFIX Manager — سامانه مدیریت تعمیرگاه عرفان فیکس
-Documentation=https://github.com/amirrzairan/erfanmix
+Documentation=https://amirrezasalehi.ir/
 After=network.target
 
 [Service]
 Type=simple
+# کاربر کم‌دسترسی که فقط به پوشه‌ی پروژه دسترسی دارد
 User=erfanfix
 Group=erfanfix
 WorkingDirectory=/opt/erfanfix
+
+# همه‌ی متغیرها از .env خوانده می‌شوند (PORT, DB_FILE, IPPANEL_*, ...)
 EnvironmentFile=/opt/erfanfix/.env
 ExecStart=/usr/bin/node server.js
+
+# بالا آمدن مجدد خودکار در صورت خطا
 Restart=always
 RestartSec=5
+
+# محدودسازی دسترسی‌ها
 NoNewPrivileges=true
 PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/erfanfix/data /opt/erfanfix/backups
 
 [Install]
 WantedBy=multi-user.target

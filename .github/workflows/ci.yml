@@ -60,6 +60,11 @@ jobs:
       - name: بررسی فایل‌های استقرار (Nginx و اسکریپت‌ها)
         run: bash scripts/check-deploy.sh
 
+      - name: بررسی پنل خط فرمان (CMD) — اجرای غیرتعاملی
+        run: |
+          bash deploy/cmd.sh status
+          bash deploy/cmd.sh login
+
       - name: بررسی ساخت بسته
         if: matrix.node == '22'
         run: bash scripts/package.sh && ls -lh dist/
