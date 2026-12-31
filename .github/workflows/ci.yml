@@ -57,6 +57,9 @@ jobs:
           node scripts/dom-smoke.js || (echo "آزمون DOM ناموفق"; kill $(cat /tmp/server.pid); exit 1)
           kill $(cat /tmp/server.pid)
 
+      - name: بررسی فایل‌های استقرار (Nginx و اسکریپت‌ها)
+        run: bash scripts/check-deploy.sh
+
       - name: بررسی ساخت بسته
         if: matrix.node == '22'
         run: bash scripts/package.sh && ls -lh dist/

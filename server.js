@@ -18,6 +18,9 @@ const UPLOAD_DIR = path.join(PUBLIC_DIR, 'uploads');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 app.disable('x-powered-by');
+// پشت Nginx: IP واقعی کاربر از X-Forwarded-For خوانده می‌شود
+// (پیش‌فرض فقط به پروکسی محلی اعتماد می‌شود تا هدر جعلی از اینترنت پذیرفته نشود)
+app.set('trust proxy', process.env.TRUST_PROXY || 'loopback');
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 

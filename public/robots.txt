@@ -1,0 +1,5 @@
+# عرفان فیکس — تعمیرات تخصصی سیستم‌های صوتی و نوری
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /api/

@@ -152,6 +152,7 @@ npm start
 | `npm run reset` | حذف دیتابیس و ساخت مجدد با داده‌های نمونه |
 | `npm test` | آزمون دودی API (نیازمند سرور در حال اجرا) |
 | `npm run package` | ساخت آرشیو استقرار بدون `node_modules` |
+| `npm run check` | بررسی سلامت فایل‌های استقرار (اسکریپت‌ها و تنظیمات Nginx) بدون نیاز به سرور |
 
 ---
 
@@ -222,8 +223,8 @@ erfanfix/
 │   ├── v-sms.js           # پنل پیامک
 │   ├── assets/            # CSS، لوگو، فونت وزیرمتن
 │   └── uploads/           # تصاویر نمونه‌کارها
-├── scripts/               # reset-db، smoke-test، package
-├── deploy/                # install.sh، nginx.conf، systemd
+├── scripts/               # reset-db، smoke-test، check-deploy، package
+├── deploy/                # install.sh، nginx.conf، nginx-ssl.conf، enable-https.sh، systemd
 └── data/                  # دیتابیس SQLite (خارج از گیت)
 ```
 
@@ -360,11 +361,23 @@ npm run reset
 [`DEPLOY.md`](DEPLOY.md) آمده است. خلاصه:
 
 ```bash
-sudo bash deploy/install.sh          # نصب Node، ساخت کاربر سرویس، systemd
-sudo cp deploy/nginx.conf /etc/nginx/sites-available/erfanfix
-sudo ln -s /etc/nginx/sites-available/erfanfix /etc/nginx/sites-enabled/
-sudo certbot --nginx -d erfanfix.ir
+# ۱) نصب کامل: Node، npm install، کاربر سرویس، systemd و Nginx (نسخه‌ی HTTP)
+sudo DOMAIN=erfanfix.ir bash deploy/install.sh
+
+# ۲) فعال‌سازی HTTPS: صدور گواهی + کانفیگ SSL + ریدایرکت + تمدید خودکار
+sudo bash deploy/enable-https.sh erfanfix.ir admin@erfanfix.ir
 ```
+
+فایل‌های Nginx همراه پروژه:
+
+| فایل | توضیح |
+|------|-------|
+| `deploy/nginx.conf` | پروکسی معکوس HTTP؛ گزیپ، هدرهای امنیتی، کش دارایی‌ها، محدودسازی فرم عمومی، مسیر `/.well-known/acme-challenge/` |
+| `deploy/nginx-ssl.conf` | نسخه‌ی HTTPS با ریدایرکت ۸۰→۴۴۳، HSTS، TLS 1.2/1.3 و OCSP stapling |
+| `deploy/enable-https.sh` | صدور گواهی Let's Encrypt و فعال‌سازی خودکار SSL |
+| `deploy/erfanfix.service` | یونیت systemd |
+
+بررسی صحت تنظیمات پیش از استقرار: `npm run check` — و روی سرور `sudo nginx -t`.
 
 ---
 

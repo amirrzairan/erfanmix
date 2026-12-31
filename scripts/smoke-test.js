@@ -186,7 +186,7 @@ async function waitForServer(tries = 60) {
   /* ---------- صفحات ایستا ---------- */
   for (const page of ['/', '/blog', '/admin.html', '/site.js', '/app.js', '/v-ops.js', '/v-acc.js',
     '/v-sms.js', '/blog.js', '/blog-data.js', '/assets/base.css', '/assets/admin.css', '/assets/site.css',
-    '/assets/logo.svg', '/assets/logo.png', '/uploads/hero.jpg']) {
+    '/assets/logo.svg', '/assets/logo.png', '/uploads/hero.jpg', '/robots.txt']) {
     const r2 = await fetch(BASE + page);
     if (r2.ok) ok('صفحه/فایل ' + page, r2.status);
     else bad('صفحه/فایل ' + page, String(r2.status));
