@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#e77201">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
-<link rel="stylesheet" href="assets/base.css">
-<link rel="stylesheet" href="assets/admin.css">
+<link rel="stylesheet" href="assets/base.css?v=1.0.1">
+<link rel="stylesheet" href="assets/admin.css?v=1.0.1">
 </head>
 <body class="admin">
 
@@ -30,8 +30,11 @@
       </div>
       <button class="btn btn-primary btn-block" type="submit" id="loginBtn">ورود به پنل</button>
     </form>
+    <div class="login-status hidden" id="serverStatus"></div>
     <div class="login-hint">
       کاربران پیش‌فرض: <b>admin/admin</b> · <b>hesabdari/hesabdari</b> · <b>anbar/anbar</b> · <b>paziresh/paziresh</b>
+      <div style="margin-top:.45rem">رمز را فراموش کرده‌اید؟ روی سرور اجرا کنید:
+        <code>sudo bash deploy/cmd.sh</code> → گزینه ۶ (تغییر رمز)</div>
     </div>
   </div>
 </div>
@@ -90,9 +93,9 @@
 
 <div class="toasts" id="toasts"></div>
 
-<script src="app.js"></script>
-<script src="v-ops.js"></script>
-<script src="v-acc.js"></script>
-<script src="v-sms.js"></script>
+<script src="app.js?v=1.0.1"></script>
+<script src="v-ops.js?v=1.0.1"></script>
+<script src="v-acc.js?v=1.0.1"></script>
+<script src="v-sms.js?v=1.0.1"></script>
 </body>
 </html>
