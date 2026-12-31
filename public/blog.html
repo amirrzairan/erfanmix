@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بلاگ تخصصی عرفان فیکس | راهنمای تعمیر و نگهداری تجهیزات صوتی و نوری</title>
+<meta name="description" content="مقالات تخصصی عرفان فیکس درباره‌ی نگهداری و تعمیر مووینگ هد، باند اکتیو، میکسر دیجیتال، ارگ، دی‌جی و لاین اری.">
+<meta name="theme-color" content="#e77201">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="site-header scrolled" id="header">
+  <div class="container">
+    <a href="index.html" class="brand" aria-label="عرفان فیکس">
+      <img class="logo-light" src="assets/logo.svg" alt="لوگوی عرفان فیکس">
+      <img class="logo-dark" src="assets/logo-black.svg" alt="لوگوی عرفان فیکس">
+      <span class="brand-text"><b>عرفان فیکس</b><span>بلاگ تخصصی</span></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html">خانه</a>
+      <a href="index.html#services">خدمات</a>
+      <a href="index.html#works">نمونه‌کارها</a>
+      <a href="index.html#tracking">رهگیری دستگاه</a>
+      <a href="blog" class="active">بلاگ</a>
+      <a href="index.html#contact">تماس</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="تغییر حالت شب و روز">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <a href="index.html#request" class="btn btn-primary btn-sm header-cta">ثبت درخواست</a>
+      <button class="nav-toggle" id="navToggle" aria-label="منو">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="blog-hero">
+    <div class="container">
+      <div class="center" style="margin-bottom:2rem">
+        <span class="eyebrow">بلاگ تخصصی</span>
+        <h1 class="section-title">دانش فنی، مستقیم از کارگاه</h1>
+        <p class="section-sub">نُه راهنمای کاربردی درباره‌ی نگهداری، عیب‌یابی و تعمیر سیستم‌های صوتی و نوری؛ نوشته‌ی تیم فنی عرفان فیکس.</p>
+      </div>
+      <div class="blog-toolbar">
+        <input class="input" id="blogSearch" placeholder="جستجو در مقالات… (مثلاً میکسر، مووینگ هد، کلیپ)">
+        <div class="row" id="blogCats" style="gap:.4rem"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tight" style="padding-top:0">
+    <div class="container">
+      <div id="postsGrid" class="posts-grid"></div>
+      <article id="reader" class="reader hidden" style="margin-top:1rem">
+        <button class="btn btn-sm btn-ghost" id="backToList" style="margin-bottom:1rem">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          بازگشت به فهرست
+        </button>
+        <div class="card" id="readerCard"></div>
+        <div style="margin-top:1.6rem">
+          <h3 style="font-size:1.05rem">مقالات مرتبط</h3>
+          <div class="blog-teaser" id="relatedPosts"></div>
+        </div>
+      </article>
+      <div id="noResults" class="empty hidden">مقاله‌ای با این عبارت پیدا نشد.</div>
+    </div>
+  </section>
+
+  <section class="block tight">
+    <div class="container">
+      <div class="card glass center" style="padding:2rem">
+        <h3 style="margin-bottom:.4rem">دستگاه شما هم نیاز به سرویس دارد؟</h3>
+        <p class="muted">عیب‌یابی تخصصی، اعلام هزینه‌ی شفاف و ضمانت کتبی تا ۹۰ روز.</p>
+        <a href="index.html#request" class="btn btn-primary">ثبت درخواست تعمیر</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="margin-top:0;border-top:none">
+      <span>© عرفان فیکس — تمام حقوق محفوظ است.</span>
+      <span>طراحی و توسعه توسط <a href="https://amirrezasalehi.ir/" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">ARST — امیررضا صالحی</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="blog-data.js"></script>
+<script src="blog.js"></script>
+</body>
+</html>

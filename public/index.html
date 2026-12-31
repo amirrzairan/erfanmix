@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عرفان فیکس | تعمیرات تخصصی سیستم‌های صوتی و نوری</title>
+<meta name="description" content="عرفان فیکس — تعمیرات تخصصی نورپردازی و رقص نور، باند اکتیو و میکسر، میکسر دیجیتال، دی‌جی و ارگ، لاین اری و ساب‌های اکتیو. رهگیری آنلاین دستگاه و ثبت درخواست.">
+<meta name="theme-color" content="#e77201">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<!-- ─────────── صفحه لودینگ ─────────── -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-ring"></div>
+    <div class="loader-ring"></div>
+    <div class="loader-ring"></div>
+    <img class="loader-logo" src="assets/logo.svg" alt="عرفان فیکس">
+    <div class="loader-bar"><span></span></div>
+    <div class="loader-text">در حال آماده‌سازی کارگاه…</div>
+  </div>
+</div>
+
+<!-- ─────────── هدر ─────────── -->
+<header class="site-header" id="header">
+  <div class="container">
+    <a href="#home" class="brand" aria-label="عرفان فیکس">
+      <img class="logo-light" src="assets/logo.svg" alt="لوگوی عرفان فیکس">
+      <img class="logo-dark" src="assets/logo-black.svg" alt="لوگوی عرفان فیکس">
+      <span class="brand-text">
+        <b>عرفان فیکس</b>
+        <span>تعمیرات تخصصی صدا و نور</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#home" class="active">خانه</a>
+      <a href="#services">خدمات</a>
+      <a href="#works">نمونه‌کارها</a>
+      <a href="#compare">قبل / بعد</a>
+      <a href="#tracking">رهگیری دستگاه</a>
+      <a href="blog">بلاگ</a>
+      <a href="#contact">تماس</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="تغییر حالت شب و روز" title="حالت شب / روز">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <a href="#request" class="btn btn-primary btn-sm header-cta">ثبت درخواست</a>
+      <button class="nav-toggle" id="navToggle" aria-label="منو">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ─────────── هیرو ─────────── -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m13 2-3 7h5l-3 6"/><circle cx="12" cy="12" r="9" opacity=".3"/></svg>
+          بیش از یک دهه تجربه تخصصی
+        </span>
+        <h1>
+          تعمیر تخصصی
+          <span class="grad">سیستم‌های صوتی</span>
+          و <span class="rotator" id="rotator">نورپردازی</span>
+        </h1>
+        <p class="lead">
+          باند اکتیو، میکسر دیجیتال، دی‌جی، ارگ، لاین اری و رقص نور را به تیم فنی عرفان فیکس بسپارید.
+          عیب‌یابی دقیق، قطعات اصل، ضمانت کتبی و رهگیری آنلاین مرحله‌به‌مرحله‌ی دستگاه شما.
+        </p>
+        <div class="hero-cta">
+          <a href="#request" class="btn btn-primary">
+            ثبت درخواست تعمیر
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+          </a>
+          <a href="#tracking" class="btn btn-outline">رهگیری دستگاه</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b data-count="1240">۰</b><span>دستگاه تعمیرشده</span></div>
+          <div class="hero-stat"><b data-count="12">۰</b><span>سال تجربه</span></div>
+          <div class="hero-stat"><b data-count="98">۰</b><span>درصد رضایت مشتری</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-float">
+          <span class="dot" style="width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block"></span>
+          پذیرش امروز فعال است
+        </div>
+        <div class="frame">
+          <img src="uploads/hero.jpg" alt="کارگاه تعمیرات تخصصی عرفان فیکس">
+          <div class="hero-badge">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v6c0 5 8 8 8 8s8-3 8-8V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+            ضمانت کتبی تا ۹۰ روز
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── نوار متحرک تخصص‌ها ─────────── -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- ─────────── خدمات ─────────── -->
+<section class="block" id="services">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">تخصص‌های ما</span>
+      <h2 class="section-title">شش حوزه‌ی خدمات تخصصی</h2>
+      <p class="section-sub">از عیب‌یابی برد و پاور تا بازسازی مکانیک مووینگ هد؛ هر دستگاه با تجهیزات کالیبره و قطعات اصل سرویس می‌شود.</p>
+    </div>
+    <div class="services-grid" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- ─────────── نمونه‌کارها ─────────── -->
+<section class="block alt" id="works">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">گالری کارگاه</span>
+      <h2 class="section-title">نمونه‌کارهای واقعی</h2>
+      <p class="section-sub">تصاویری از دستگاه‌های در حال تعمیر در کارگاه عرفان فیکس؛ روی هر تصویر کلیک کنید تا بزرگ ببینید.</p>
+    </div>
+    <div class="filters" id="workFilters">
+      <button class="chip active" data-filter="all">همه</button>
+      <button class="chip" data-filter="light">نورپردازی</button>
+      <button class="chip" data-filter="mixer">میکسر</button>
+      <button class="chip" data-filter="amp">آمپلیفایر و باند</button>
+      <button class="chip" data-filter="dj">دی‌جی و ارگ</button>
+    </div>
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+  </div>
+</section>
+
+<!-- ─────────── قبل / بعد ─────────── -->
+<section class="block" id="compare">
+  <div class="container">
+    <div class="compare-wrap">
+      <div class="compare" id="compare">
+        <img src="uploads/before.jpg" alt="دستگاه پیش از تعمیر">
+        <img src="uploads/after.jpg" alt="دستگاه پس از تعمیر" class="after-img">
+        <span class="lab before">پیش از تعمیر</span>
+        <span class="lab after">پس از تعمیر</span>
+        <div class="handle" id="compareHandle"></div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">مقایسه‌ی نتیجه</span>
+        <h2 class="section-title">از دستگاه معیوب تا عملکرد کارخانه‌ای</h2>
+        <p class="muted">دستگیره‌ی وسط تصویر را بکشید و تفاوت را ببینید. در نمونه‌ی بالا، لنز و مکانیک دستگاه نورپردازی پس از تعویض و تنظیم فوکوس، به‌طور کامل بازسازی شده است.</p>
+        <ul class="compare-list" style="list-style:none;padding:0">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> تعویض قطعات معیوب با قطعات اصل و تست‌شده</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> تنظیم و کالیبراسیون کامل پس از تعمیر</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> تست عملکرد زیر بار واقعی و گزارش تحویل</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> ضمانت کتبی تا ۹۰ روز روی تعمیر</li>
+        </ul>
+        <a href="#request" class="btn btn-primary" style="margin-top:1rem">درخواست تعمیر دستگاه من</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── مراحل کار ─────────── -->
+<section class="block tight alt">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">فرآیند کار</span>
+      <h2 class="section-title">از ثبت درخواست تا تحویل با ضمانت</h2>
+    </div>
+    <div class="process reveal">
+      <div class="process-item"><h4>ثبت درخواست</h4><p>آنلاین یا حضوری؛ دستگاه با کد رهگیری یکتا پذیرش و ثبت می‌شود.</p></div>
+      <div class="process-item"><h4>عیب‌یابی تخصصی</h4><p>بررسی برد، پاور و مکانیک با تجهیزات کالیبره و اعلام هزینه‌ی شفاف.</p></div>
+      <div class="process-item"><h4>تعمیر و تأمین قطعه</h4><p>تعمیر با قطعات اصل؛ در صورت نیاز به سفارش، وضعیت در پنل رهگیری به‌روز می‌شود.</p></div>
+      <div class="process-item"><h4>تست و تحویل</h4><p>تست نهایی، صدور فاکتور رسمی و تحویل همراه با ضمانت کتبی.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── رهگیری ─────────── -->
+<section class="block" id="tracking">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">رهگیری آنلاین</span>
+      <h2 class="section-title">دستگاه من کجاست؟</h2>
+      <p class="section-sub">کد رهگیری روی رسید پذیرش (نمونه: <code>TRK-XXXXXX</code>) را وارد کنید تا وضعیت لحظه‌ای، هزینه و سابقه‌ی دستگاه را ببینید.</p>
+    </div>
+    <div class="track-card reveal">
+      <form class="track-form" id="trackForm">
+        <input class="input" id="trackInput" placeholder="کد رهگیری خود را وارد کنید…" autocomplete="off" spellcheck="false">
+        <button class="btn btn-primary" type="submit">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          رهگیری
+        </button>
+      </form>
+      <div id="trackResult" style="margin-top:1.4rem"></div>
+      <p class="tiny faint" style="margin-top:.8rem">کد رهگیری را گم کرده‌اید؟ با شماره‌ی کارگاه تماس بگیرید.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── ثبت درخواست ─────────── -->
+<section class="block alt" id="request">
+  <div class="container">
+    <div class="request-grid">
+      <div class="reveal">
+        <span class="eyebrow">ثبت درخواست آنلاین</span>
+        <h2 class="section-title">دستگاهت را برای عیب‌یابی ثبت کن</h2>
+        <p class="muted">فرم را پر کنید؛ کارشناسان ما در اولین فرصت کاری با شما تماس می‌گیرند و کد پیگیری برایتان ثبت می‌شود.</p>
+        <div class="info-list" style="margin-top:1.5rem">
+          <div class="info-item">
+            <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+            <div><b>تلفن کارگاه</b><span id="contactPhone">—</span></div>
+          </div>
+          <div class="info-item">
+            <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><b>ساعات کاری</b><span id="contactHours">—</span></div>
+          </div>
+          <div class="info-item">
+            <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><b>آدرس کارگاه</b><span id="contactAddress">—</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <form id="requestForm" novalidate>
+          <div class="grid-2">
+            <div class="field">
+              <label for="rqName">نام و نام خانوادگی</label>
+              <input class="input" id="rqName" name="name" placeholder="مثلاً رضا محمدی" required>
+            </div>
+            <div class="field">
+              <label for="rqPhone">شماره موبایل</label>
+              <input class="input" id="rqPhone" name="phone" placeholder="09121234567" inputmode="numeric" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="rqDevice">نوع دستگاه</label>
+            <select class="select" id="rqDevice" name="device_type" required>
+              <option value="">انتخاب کنید…</option>
+              <option>باند اکتیو</option>
+              <option>ساب اکتیو</option>
+              <option>میکسر آنالوگ</option>
+              <option>میکسر دیجیتال</option>
+              <option>دی‌جی</option>
+              <option>ارگ</option>
+              <option>آمپلیفایر</option>
+              <option>نورپردازی / رقص نور</option>
+              <option>لاین اری</option>
+              <option>پروژکتور و لیزر</option>
+              <option>سایر</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rqProblem">شرح مشکل</label>
+            <textarea class="textarea" id="rqProblem" name="problem" placeholder="مثلاً: باند سمت راست صدا ندارد و چراغ محافظ قرمز می‌شود…" required></textarea>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="rqSubmit">
+            ارسال درخواست
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+          </button>
+          <div class="form-result" id="rqResult"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── نظرات ─────────── -->
+<section class="block tight">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">اعتماد مشتریان</span>
+      <h2 class="section-title">مشتریان ما چه می‌گویند</h2>
+    </div>
+    <div class="quotes reveal">
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>میکسر X32 تالار ما دو روز مانده به مراسم از کار افتاد. عرفان فیکس شبانه برد رو تعمیر کرد و مراسم بدون مشکل برگزار شد.</p>
+        <div class="who"><span class="avatar">ق</span><div><b class="small">تالار قصر آینه</b><br><span class="tiny faint">مدیر فنی</span></div></div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>هشت دستگاه مووینگ هد سالن رو سرویس کردن. هم قیمت منصفانه بود هم گزارش دقیق دادن؛ کد رهگیری هر دستگاه هم در سایت قابل پیگیری بود.</p>
+        <div class="who"><span class="avatar">س</span><div><b class="small">ستایش نور</b><br><span class="tiny faint">نورپردازی مجالس</span></div></div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>ارگ یاماها ام چند کلاویه‌اش صدا نمی‌داد. کلاویه اصل تعویض شد و تنظیمات صدا هم بازگردانی شد. واقعاً کاربلد هستن.</p>
+        <div class="who"><span class="avatar">گ</span><div><b class="small">گروه موسیقی آوا</b><br><span class="tiny faint">نوازنده</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── بلاگ تیزر ─────────── -->
+<section class="block alt" id="blog">
+  <div class="container">
+    <div class="row between reveal" style="margin-bottom:1.5rem">
+      <div>
+        <span class="eyebrow">بلاگ تخصصی</span>
+        <h2 class="section-title" style="margin:0">راهنمای نگهداری تجهیزات صوتی و نوری</h2>
+      </div>
+      <a href="blog" class="btn btn-outline btn-sm">همه‌ی مقاله‌ها</a>
+    </div>
+    <div class="blog-teaser" id="blogTeaser"></div>
+  </div>
+</section>
+
+<!-- ─────────── تماس ─────────── -->
+<section class="block" id="contact">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">تماس با ما</span>
+      <h2 class="section-title">کارگاه عرفان فیکس</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3 style="font-size:1.05rem">اطلاعات تماس</h3>
+        <div class="info-list" id="contactList"></div>
+        <div class="socials" style="margin-top:1.2rem">
+          <a href="#" id="igLink" aria-label="اینستاگرام" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="#request" aria-label="ثبت درخواست">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l2-5a8.4 8.4 0 1 1 16-4.5Z"/></svg>
+          </a>
+          <a href="#" id="telLink" aria-label="تماس تلفنی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="map-frame reveal">
+        <div>
+          <div class="pin">📍</div>
+          <h4 style="margin:.6rem 0 .3rem" id="mapTitle">کارگاه عرفان فیکس</h4>
+          <p class="small muted" id="mapAddress">—</p>
+          <a href="#request" class="btn btn-primary btn-sm">راهنمای مراجعه و ثبت درخواست</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── فوتر ─────────── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="#home" class="brand" style="margin-bottom:1rem">
+          <img class="logo-light" src="assets/logo.svg" alt="عرفان فیکس" style="height:52px">
+          <img class="logo-dark" src="assets/logo-black.svg" alt="عرفان فیکس" style="height:52px">
+        </a>
+        <p style="max-width:34ch">تعمیرات تخصصی سیستم‌های صوتی و نوری؛ از باند اکتیو و میکسر دیجیتال تا رقص نور و لاین اری. با ضمانت و رهگیری آنلاین.</p>
+      </div>
+      <div class="footer-col">
+        <h5>خدمات</h5>
+        <a href="#services">نورپردازی و رقص نور</a>
+        <a href="#services">باند اکتیو و میکسر</a>
+        <a href="#services">میکسر دیجیتال</a>
+        <a href="#services">دی‌جی و ارگ</a>
+        <a href="#services">لاین اری و ساب اکتیو</a>
+      </div>
+      <div class="footer-col">
+        <h5>دسترسی سریع</h5>
+        <a href="#works">نمونه‌کارها</a>
+        <a href="#tracking">رهگیری دستگاه</a>
+        <a href="#request">ثبت درخواست</a>
+        <a href="blog">بلاگ تخصصی</a>
+        <a href="admin.html">ورود کارکنان</a>
+      </div>
+      <div class="footer-col">
+        <h5>ارتباط با ما</h5>
+        <p id="footerPhone">—</p>
+        <p id="footerAddress">—</p>
+        <p id="footerHours">—</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">۱۴۰۵</span> عرفان فیکس — تمام حقوق محفوظ است.</span>
+      <span>طراحی و توسعه توسط <a href="https://amirrezasalehi.ir/" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">ARST — امیررضا صالحی</a></span>
+    </div>
+  </div>
+</footer>
+
+<a href="#request" class="float-call" aria-label="ثبت درخواست">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z"/></svg>
+  <span>تماس سریع</span>
+</a>
+
+<script src="blog-data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

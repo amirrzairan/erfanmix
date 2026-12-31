@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: آزمون روی Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20', '22']
+
+    steps:
+      - name: دریافت کد
+        uses: actions/checkout@v4
+
+      - name: نصب Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: 'npm'
+
+      - name: نصب وابستگی‌ها
+        run: npm install --no-audit --fund=false
+
+      - name: بررسی سینتکس فایل‌های جاوااسکریپت
+        run: |
+          set -e
+          for f in server.js db.js lib/*.js public/*.js scripts/*.js; do
+            node --check "$f"
+            echo "ok  $f"
+          done
+
+      - name: ساخت پایگاه داده و بارگذاری داده‌های نمونه
+        run: |
+          export DB_FILE=data/ci-test.db
+          node -e "
+            const store = require('./db.js');
+            store.seedIfEmpty();
+            const tb = store.db;
+            console.log('tables:', store.db.all(\"SELECT name FROM sqlite_master WHERE type='table'\").length);
+          "
+
+      - name: آزمون سرویس‌دهی و API (اسموک تست)
+        run: node scripts/smoke-test.js
+
+      - name: آزمون رابط کاربری با jsdom
+        run: |
+          npm install --no-save jsdom
+          node server.js & echo $! > /tmp/server.pid
+          sleep 4
+          node scripts/dom-smoke.js || (echo "آزمون DOM ناموفق"; kill $(cat /tmp/server.pid); exit 1)
+          kill $(cat /tmp/server.pid)
+
+      - name: بررسی ساخت بسته
+        if: matrix.node == '22'
+        run: bash scripts/package.sh && ls -lh dist/

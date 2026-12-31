@@ -1,0 +1,19 @@
+[Unit]
+Description=ErfanFIX Manager — سامانه مدیریت تعمیرگاه عرفان فیکس
+Documentation=https://github.com/amirrzairan/erfanmix
+After=network.target
+
+[Service]
+Type=simple
+User=erfanfix
+Group=erfanfix
+WorkingDirectory=/opt/erfanfix
+EnvironmentFile=/opt/erfanfix/.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
