@@ -25,7 +25,8 @@
     "reset": "node scripts/reset-db.js",
     "test": "node scripts/smoke-test.js",
     "package": "bash scripts/package.sh",
-    "check": "bash scripts/check-deploy.sh"
+    "check": "bash scripts/check-deploy.sh",
+    "cmd": "bash deploy/cmd.sh"
   },
   "dependencies": {
     "express": "^5.1.0"

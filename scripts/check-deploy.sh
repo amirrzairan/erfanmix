@@ -23,8 +23,8 @@ REQUIRED=(
   public/index.html public/admin.html public/blog.html public/site.js public/app.js
   public/v-ops.js public/v-acc.js public/v-sms.js public/blog.js public/blog-data.js
   public/assets/base.css public/assets/site.css public/assets/admin.css
-  deploy/install.sh deploy/nginx.conf deploy/nginx-ssl.conf deploy/enable-https.sh deploy/erfanfix.service
-  scripts/reset-db.js scripts/smoke-test.js scripts/package.sh
+  deploy/install.sh deploy/cmd.sh deploy/nginx.conf deploy/nginx-ssl.conf deploy/enable-https.sh deploy/erfanfix.service
+  scripts/reset-db.js scripts/smoke-test.js scripts/package.sh scripts/check-deploy.sh
   .github/workflows/ci.yml
 )
 for f in "${REQUIRED[@]}"; do
