@@ -26,7 +26,8 @@
     "test": "node scripts/smoke-test.js",
     "package": "bash scripts/package.sh",
     "check": "bash scripts/check-deploy.sh",
-    "cmd": "bash deploy/cmd.sh"
+    "cmd": "bash deploy/cmd.sh",
+    "test:db": "node scripts/db-test.js"
   },
   "dependencies": {
     "express": "^5.1.0"

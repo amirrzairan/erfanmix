@@ -642,14 +642,16 @@ firewall_menu() {
 tests_menu() {
   cd "$APP_DIR" || return 0
   echo "  ۱) بررسی فایل‌های استقرار (npm run check — سریع، بدون توقف سرویس)"
-  echo "  ۲) آزمون دودی API (npm test — سرور آزمایشی روی پورت ۳۹۹۹)"
-  echo "  ۳) هر دو"
-  echo "  ۴) بازگشت"
+  echo "  ۲) آزمون پایگاه داده (npm run test:db — یکتایی کدها، seed، تراز)"
+  echo "  ۳) آزمون دودی API (npm test — سرور آزمایشی روی پورت ۳۹۹۹)"
+  echo "  ۴) هر سه"
+  echo "  ۵) بازگشت"
   local ch; ask "انتخاب" ""; ch="$ASK_RESULT"
   case "$ch" in
     1) npm run check;;
-    2) npm test;;
-    3) npm run check; npm test;;
+    2) npm run test:db;;
+    3) npm test;;
+    4) npm run check; npm run test:db; npm test;;
     *) return 0;;
   esac
 }
